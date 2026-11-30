@@ -1,0 +1,378 @@
+{
+  "run_id": "c2c80bb6-1c6c-46f7-adbc-006d184b70c8",
+  "generated_at": "2026-11-30T15:07:01",
+  "business_intent": "Which product categories, regions and stores drive the most revenue, and how are returns affecting net sales?",
+  "tables": {
+    "products": {
+      "row_count": 20,
+      "primary_key_candidate": "product_id",
+      "exact_duplicate_rows": 0,
+      "columns": {
+        "product_id": {
+          "inferred_type": "id",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 20,
+          "sample_values": [
+            "P001",
+            "P002",
+            "P003"
+          ],
+          "semantic_meaning": "Foreign key to the products table"
+        },
+        "product_name": {
+          "inferred_type": "text",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 20,
+          "sample_values": [
+            "iPhone 15",
+            "Samsung Galaxy S24",
+            "AirPods Pro"
+          ],
+          "semantic_meaning": "Name of the product sold"
+        },
+        "category": {
+          "inferred_type": "categorical",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 5,
+          "sample_values": [
+            "Electronics",
+            "Apparel",
+            "Home & Kitchen"
+          ],
+          "semantic_meaning": "Product category",
+          "top_values": {
+            "Electronics": 4,
+            "Apparel": 4,
+            "Home & Kitchen": 4,
+            "Sports": 4,
+            "Beauty": 4
+          }
+        },
+        "standard_price": {
+          "inferred_type": "float",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 19,
+          "sample_values": [
+            "999.99",
+            "849.99",
+            "249.99"
+          ],
+          "semantic_meaning": "List price of the product",
+          "min": 12.99,
+          "max": 999.99,
+          "mean": 259.24
+        }
+      },
+      "missing_key_rows": 0,
+      "duplicate_key_rows": 0
+    },
+    "sales_data": {
+      "row_count": 186,
+      "primary_key_candidate": "transaction_id",
+      "exact_duplicate_rows": 12,
+      "columns": {
+        "transaction_id": {
+          "inferred_type": "id",
+          "null_count": 8,
+          "null_pct": 4.3,
+          "unique_count": 166,
+          "sample_values": [
+            "TXN10046",
+            "TXN10078",
+            "RET10009"
+          ],
+          "semantic_meaning": "Unique id of a sales transaction (RET prefix = customer return)"
+        },
+        "transaction_date": {
+          "inferred_type": "date",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 116,
+          "sample_values": [
+            "01/15/2024",
+            "2024-01-17",
+            "2024-03-03"
+          ],
+          "semantic_meaning": "Date the sale / return happened",
+          "date_formats": {
+            "%m/%d/%Y": 35,
+            "%Y-%m-%d": 126,
+            "%m-%d-%Y": 25
+          }
+        },
+        "store_id": {
+          "inferred_type": "id",
+          "null_count": 5,
+          "null_pct": 2.7,
+          "unique_count": 10,
+          "sample_values": [
+            "S09",
+            "S10",
+            "S07"
+          ],
+          "semantic_meaning": "Foreign key to the stores table"
+        },
+        "product_id": {
+          "inferred_type": "id",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 20,
+          "sample_values": [
+            "P001",
+            "P014",
+            "P012"
+          ],
+          "semantic_meaning": "Foreign key to the products table"
+        },
+        "product_name": {
+          "inferred_type": "categorical",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 20,
+          "sample_values": [
+            "iPhone 15",
+            "TRX Resistance Bands",
+            "Nespresso Machine"
+          ],
+          "semantic_meaning": "Name of the product sold",
+          "top_values": {
+            "TRX Resistance Bands": 15,
+            "Nespresso Machine": 12,
+            "AirPods Pro": 12,
+            "Sony WH-1000XM5": 12,
+            "Levi's 501 Jeans": 12,
+            "Dyson Airwrap": 12,
+            "CamelBak Water Bottle": 11,
+            "Samsung Galaxy S24": 10,
+            "CeraVe Moisturizer": 9,
+            "La Mer Cream": 9,
+            "Vitamix Blender": 9,
+            "Peloton Mat": 9,
+            "Neutrogena SPF 50": 9,
+            "Champion Hoodie": 9,
+            "iPhone 15": 8
+          }
+        },
+        "category": {
+          "inferred_type": "categorical",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 21,
+          "sample_values": [
+            "Electronics",
+            "Sport",
+            "Home & Kitchen"
+          ],
+          "semantic_meaning": "Product category",
+          "top_values": {
+            "Electronics": 34,
+            "Beauty": 32,
+            "Apparel": 31,
+            "Sports": 30,
+            "Home & Kitchen": 21,
+            "Sport": 6,
+            "BEAUTY": 5,
+            "Clothing": 4,
+            "Elec.": 3,
+            "HOME & KITCHEN": 3,
+            "Home": 3,
+            "Electronic": 2,
+            "apparel": 2,
+            "Sporting Goods": 2,
+            "ELECTRONICS": 2
+          }
+        },
+        "quantity": {
+          "inferred_type": "integer",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 11,
+          "sample_values": [
+            "7",
+            "-1",
+            "-2"
+          ],
+          "semantic_meaning": "Units sold (negative = units returned)",
+          "min": -4.0,
+          "max": 8.0,
+          "mean": 3.94
+        },
+        "unit_price": {
+          "inferred_type": "float",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 172,
+          "sample_values": [
+            "1034.37",
+            "55.79",
+            "192.03"
+          ],
+          "semantic_meaning": "Price actually charged per unit",
+          "min": 0.01,
+          "max": 9999.99,
+          "mean": 356.27
+        },
+        "total_amount": {
+          "inferred_type": "float",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 172,
+          "sample_values": [
+            "7240.59",
+            "390.53",
+            "-192.03"
+          ],
+          "semantic_meaning": "Line value, expected quantity x unit_price",
+          "min": -1230.56,
+          "max": 9999.99,
+          "mean": 1215.24
+        },
+        "customer_segment": {
+          "inferred_type": "categorical",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 16,
+          "sample_values": [
+            "Loyal",
+            "Premium",
+            "Prem"
+          ],
+          "semantic_meaning": "Customer tier (Premium / Standard / Budget / Loyal)",
+          "top_values": {
+            "Loyal": 51,
+            "Premium": 47,
+            "Standard": 31,
+            "Budget": 27,
+            "Prem": 6,
+            "Bgt": 4,
+            "Std": 3,
+            "BUDGET": 3,
+            "premium": 3,
+            "loyal": 2,
+            "STANDARD": 2,
+            "standard": 2,
+            "budget": 2,
+            "Lyl": 1,
+            "PREMIUM": 1
+          }
+        },
+        "payment_method": {
+          "inferred_type": "categorical",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 4,
+          "sample_values": [
+            "Apple Pay",
+            "PayPal",
+            "Debit Card"
+          ],
+          "semantic_meaning": "How the customer paid",
+          "top_values": {
+            "Credit Card": 50,
+            "Apple Pay": 49,
+            "PayPal": 45,
+            "Debit Card": 42
+          }
+        }
+      },
+      "missing_key_rows": 8,
+      "duplicate_key_rows": 12,
+      "total_mismatch_rows": 9,
+      "price_outlier_rows": 4
+    },
+    "stores": {
+      "row_count": 10,
+      "primary_key_candidate": "store_id",
+      "exact_duplicate_rows": 0,
+      "columns": {
+        "store_id": {
+          "inferred_type": "id",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 10,
+          "sample_values": [
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "semantic_meaning": "Foreign key to the stores table"
+        },
+        "store_name": {
+          "inferred_type": "text",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 10,
+          "sample_values": [
+            "Downtown Flagship",
+            "Westfield Mall",
+            "Harbor View"
+          ],
+          "semantic_meaning": "Name of the store"
+        },
+        "region": {
+          "inferred_type": "categorical",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 4,
+          "sample_values": [
+            "Northeast",
+            "Southeast",
+            "Midwest"
+          ],
+          "semantic_meaning": "Sales region",
+          "top_values": {
+            "Northeast": 3,
+            "Southeast": 3,
+            "Midwest": 2,
+            "West": 2
+          }
+        },
+        "city": {
+          "inferred_type": "text",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 10,
+          "sample_values": [
+            "New York",
+            "Boston",
+            "Philadelphia"
+          ],
+          "semantic_meaning": "Store city"
+        },
+        "state": {
+          "inferred_type": "text",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 9,
+          "sample_values": [
+            "NY",
+            "MA",
+            "PA"
+          ],
+          "semantic_meaning": "Store state"
+        }
+      },
+      "missing_key_rows": 0,
+      "duplicate_key_rows": 0
+    }
+  },
+  "join_keys": [
+    "product_id",
+    "store_id"
+  ],
+  "quality_notes": [
+    "sales_data.transaction_id: 8 nulls (4.3%)",
+    "sales_data.transaction_date: 3 mixed date formats ['%m/%d/%Y', '%Y-%m-%d', '%m-%d-%Y']",
+    "sales_data.store_id: 5 nulls (2.7%)",
+    "sales_data.category: casing variants of the same label",
+    "sales_data.customer_segment: casing variants of the same label",
+    "sales_data: 12 duplicate transaction_id values",
+    "sales_data: 9 rows where total_amount != quantity x unit_price",
+    "sales_data: 10 return rows (negative quantity)",
+    "sales_data: 4 rows with unit_price far from the product's median price"
+  ]
+}

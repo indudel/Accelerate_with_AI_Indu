@@ -1,0 +1,12 @@
+langchain>=1.0
+langgraph
+langchain-core
+langchain-groq
+langchain-google-genai
+langchain-anthropic
+pandas
+pyarrow
+duckdb
+plotly
+streamlit>=1.32
+python-dotenv

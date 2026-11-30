@@ -1,0 +1,128 @@
+[
+  {
+    "ts": "2026-11-30T15:11:00",
+    "run_id": "ef5d04b2-e604-40f4-a602-540f63708f77",
+    "event": "pipeline_created",
+    "files": [
+      "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\sample_data\\products.csv",
+      "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\sample_data\\sales_data.csv",
+      "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\sample_data\\stores.csv"
+    ],
+    "intent": "Which product categories, regions and stores drive the most revenue, and how are returns affecting net sales?",
+    "llm_provider": "anthropic"
+  },
+  {
+    "ts": "2026-11-30T15:11:00",
+    "run_id": "ef5d04b2-e604-40f4-a602-540f63708f77",
+    "event": "human_approval",
+    "approved_status": "created"
+  },
+  {
+    "ts": "2026-11-30T15:11:05",
+    "run_id": "ef5d04b2-e604-40f4-a602-540f63708f77",
+    "event": "phase_start",
+    "phase": 1,
+    "goal": "Profile the raw CSV files, then generate the Bronze STTM from the profile.",
+    "mode": "llm"
+  },
+  {
+    "ts": "2026-11-30T15:11:05",
+    "run_id": "ef5d04b2-e604-40f4-a602-540f63708f77",
+    "event": "phase_complete",
+    "phase": 1,
+    "status": "awaiting_bronze_approval",
+    "outputs": {
+      "profile_path": "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\profiles\\profile_combined_20261130_ef5d04b2.json",
+      "sttm_bronze_path": "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\sttm\\sttm_bronze_ef5d04b2.csv"
+    }
+  },
+  {
+    "ts": "2026-11-30T15:11:05",
+    "run_id": "ef5d04b2-e604-40f4-a602-540f63708f77",
+    "event": "human_approval",
+    "approved_status": "awaiting_bronze_approval"
+  },
+  {
+    "ts": "2026-11-30T15:11:05",
+    "run_id": "ef5d04b2-e604-40f4-a602-540f63708f77",
+    "event": "phase_start",
+    "phase": 2,
+    "goal": "Execute the approved Bronze ingestion, then generate the Silver STTM from the Bronze Parquet files.",
+    "mode": "llm"
+  },
+  {
+    "ts": "2026-11-30T15:11:06",
+    "run_id": "ef5d04b2-e604-40f4-a602-540f63708f77",
+    "event": "phase_complete",
+    "phase": 2,
+    "status": "awaiting_silver_approval",
+    "outputs": {
+      "bronze_output_paths": [
+        "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\bronze\\ef5d04b2\\products_bronze.parquet",
+        "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\bronze\\ef5d04b2\\sales_data_bronze.parquet",
+        "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\bronze\\ef5d04b2\\stores_bronze.parquet"
+      ],
+      "sttm_silver_path": "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\sttm\\sttm_silver_ef5d04b2.csv"
+    }
+  },
+  {
+    "ts": "2026-11-30T15:11:06",
+    "run_id": "ef5d04b2-e604-40f4-a602-540f63708f77",
+    "event": "human_approval",
+    "approved_status": "awaiting_silver_approval"
+  },
+  {
+    "ts": "2026-11-30T15:11:06",
+    "run_id": "ef5d04b2-e604-40f4-a602-540f63708f77",
+    "event": "phase_start",
+    "phase": 3,
+    "goal": "Execute the approved Silver cleansing, then generate the Gold STTM from the Silver Parquet files.",
+    "mode": "llm"
+  },
+  {
+    "ts": "2026-11-30T15:11:06",
+    "run_id": "ef5d04b2-e604-40f4-a602-540f63708f77",
+    "event": "phase_complete",
+    "phase": 3,
+    "status": "awaiting_gold_approval",
+    "outputs": {
+      "silver_output_paths": [
+        "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\silver\\ef5d04b2\\products_silver.parquet",
+        "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\silver\\ef5d04b2\\sales_data_silver.parquet",
+        "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\silver\\ef5d04b2\\stores_silver.parquet"
+      ],
+      "sttm_gold_path": "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\sttm\\sttm_gold_ef5d04b2.csv"
+    }
+  },
+  {
+    "ts": "2026-11-30T15:11:06",
+    "run_id": "ef5d04b2-e604-40f4-a602-540f63708f77",
+    "event": "human_approval",
+    "approved_status": "awaiting_gold_approval"
+  },
+  {
+    "ts": "2026-11-30T15:11:06",
+    "run_id": "ef5d04b2-e604-40f4-a602-540f63708f77",
+    "event": "phase_start",
+    "phase": 4,
+    "goal": "Materialise the Gold tables from the approved Gold STTM, then have the Reporter answer the business question.",
+    "mode": "llm"
+  },
+  {
+    "ts": "2026-11-30T15:11:07",
+    "run_id": "ef5d04b2-e604-40f4-a602-540f63708f77",
+    "event": "phase_complete",
+    "phase": 4,
+    "status": "complete",
+    "outputs": {
+      "gold_output_paths": [
+        "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\gold\\ef5d04b2\\sales_by_category.parquet",
+        "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\gold\\ef5d04b2\\sales_by_region.parquet",
+        "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\gold\\ef5d04b2\\sales_by_store.parquet",
+        "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\gold\\ef5d04b2\\monthly_sales_trend.parquet",
+        "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\gold\\ef5d04b2\\product_performance.parquet"
+      ],
+      "report_path": "C:\\Users\\aindubajranglal\\Documents\\Indu\\Takeda\\Captivate\\MPS_GPO data\\retail-medallion-pipeline\\data\\reports\\report_ef5d04b2.html"
+    }
+  }
+]
