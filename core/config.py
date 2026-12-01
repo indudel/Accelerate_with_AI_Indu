@@ -52,7 +52,7 @@ def get_llm():
     try:
         if provider == "groq":
             from langchain_groq import ChatGroq
-            return ChatGroq(model=model or "llama-3.3-70b-versatile", temperature=0)
+            return ChatGroq(model=model or "openai/gpt-oss-120b", temperature=0)
         if provider == "google":
             from langchain_google_genai import ChatGoogleGenerativeAI
             return ChatGoogleGenerativeAI(model=model or "gemini-2.0-flash", temperature=0)

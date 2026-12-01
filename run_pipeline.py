@@ -16,9 +16,19 @@ def main():
     ap.add_argument("--data", default=str(SAMPLE_DIR), help="folder with the raw CSVs")
     ap.add_argument("--intent", default="", help="business question")
     ap.add_argument("--auto-approve", action="store_true", help="approve every STTM without prompting")
+    ap.add_argument("--sample-rows", type=int, default=0, help="use only the first N rows of each CSV (e.g. 10 for LLM tests)")
     a = ap.parse_args()
 
     files = sorted(Path(a.data).glob("*.csv"))
+    if a.sample_rows:  # program guideline: start LLM testing with ~10 records per table
+        import pandas as pd
+        from core.config import DATA
+        small = DATA / "sample_small"
+        small.mkdir(exist_ok=True)
+        for i, f in enumerate(files):
+            p = small / f.name
+            pd.read_csv(f, dtype=str).head(a.sample_rows).to_csv(p, index=False)
+            files[i] = p
     print(f"LLM provider: {llm_provider()}  |  files: {[f.name for f in files]}")
     state = start_pipeline(files, a.intent)
     print(f"run_id = {state.run_id}")

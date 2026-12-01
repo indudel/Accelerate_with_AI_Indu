@@ -110,5 +110,57 @@
       "business_intent": "Which product categories, regions and stores drive the most revenue, and how are returns affecting net sales?"
     },
     "stored": "2026-11-30T15:11:38"
+  },
+  "intent_bce595f5": {
+    "text": "Which product categories, regions and stores drive the most revenue, and how are returns affecting net sales?",
+    "metadata": {
+      "run_id": "bce595f5-ff60-4e37-96ca-8e6033a94b4e"
+    },
+    "stored": "2026-12-01T00:00:24"
+  },
+  "report_bce595f5": {
+    "text": "## Headline\nNet revenue is **$16,690** from 10 clean transactions (gross sales $17,269, returns $580, a 3.4% return rate).\n\n## Key findings\n\n- **Electronics** is the top category at $8,430 (51% of net revenue).\n\n- **West** is the strongest region ($14,816, 89%); weakest is **Southeast** ($-136).\n\n- Best store: **Bay Area Hub** ($7,576); lowest: **Magnolia Square** ($-388).\n\n- Top product: **iPhone 15** ($7,241). Top 3 products make up 94% of net revenue.\n\n- Returns hit hardest in **Electronics** (-0.0% of its gross sales).\n\n- Monthly net revenue moved from $9,833 (2024-01) to $0 (Unknown), -100%.\n\n## Recommendations\n- Protect availability of the top 3 products and top category - they carry most of the revenue.\n- Investigate return drivers in Electronics; consider quality checks or clearer product information.\n- Review assortment / promotion in Southeast and at Magnolia Square.",
+    "metadata": {
+      "run_id": "bce595f5-ff60-4e37-96ca-8e6033a94b4e",
+      "business_intent": "Which product categories, regions and stores drive the most revenue, and how are returns affecting net sales?"
+    },
+    "stored": "2026-12-01T00:00:44"
+  },
+  "intent_7e03c1d9": {
+    "text": "Which product categories, regions and stores drive the most revenue, and how are returns affecting net sales?",
+    "metadata": {
+      "run_id": "7e03c1d9-f728-4fb1-b9b3-6309466545d8"
+    },
+    "stored": "2026-12-01T00:01:01"
+  },
+  "report_7e03c1d9": {
+    "text": "## Headline\nNet revenue is **$16,690** from 10 clean transactions (gross sales $17,269, returns $580, a 3.4% return rate).\n\n## Key findings\n\n- **Electronics** is the top category at $8,430 (51% of net revenue).\n\n- **West** is the strongest region ($14,816, 89%); weakest is **Southeast** ($-136).\n\n- Best store: **Bay Area Hub** ($7,576); lowest: **Magnolia Square** ($-388).\n\n- Top product: **iPhone 15** ($7,241). Top 3 products make up 94% of net revenue.\n\n- Returns hit hardest in **Electronics** (-0.0% of its gross sales).\n\n- Monthly net revenue moved from $9,833 (2024-01) to $0 (Unknown), -100%.\n\n## Recommendations\n- Protect availability of the top 3 products and top category - they carry most of the revenue.\n- Investigate return drivers in Electronics; consider quality checks or clearer product information.\n- Review assortment / promotion in Southeast and at Magnolia Square.",
+    "metadata": {
+      "run_id": "7e03c1d9-f728-4fb1-b9b3-6309466545d8",
+      "business_intent": "Which product categories, regions and stores drive the most revenue, and how are returns affecting net sales?"
+    },
+    "stored": "2026-12-01T00:06:40"
+  },
+  "intent_f2d24a68": {
+    "text": "Which product categories, regions and stores drive the most revenue, and how are returns affecting net sales?",
+    "metadata": {
+      "run_id": "f2d24a68-192b-475e-b134-5b645b413baa"
+    },
+    "stored": "2026-12-01T00:09:56"
+  },
+  "report_f2d24a68": {
+    "text": "## Headline\nNet revenue is **$178,870** from 162 clean transactions (gross sales $184,492, returns $5,622, a 3.0% return rate).\n\n## Key findings\n\n- **Electronics** is the top category at $106,269 (59% of net revenue).\n\n- **West** is the strongest region ($63,473, 35%); weakest is **Unknown** ($3,537).\n\n- Best store: **Bay Area Hub** ($44,951); lowest: **Magnolia Square** ($776).\n\n- Top product: **Samsung Galaxy S24** ($42,083). Top 3 products make up 58% of net revenue.\n\n- Returns hit hardest in **Home & Kitchen** (10.9% of its gross sales).\n\n- Monthly net revenue moved from $80,349 (2024-01) to $50,027 (2024-03), -38%.\n\n## Recommendations\n- Protect availability of the top 3 products and top category - they carry most of the revenue.\n- Investigate return drivers in Home & Kitchen; consider quality checks or clearer product information.\n- Review assortment / promotion in Unknown and at Magnolia Square.",
+    "metadata": {
+      "run_id": "f2d24a68-192b-475e-b134-5b645b413baa",
+      "business_intent": "Which product categories, regions and stores drive the most revenue, and how are returns affecting net sales?"
+    },
+    "stored": "2026-12-01T00:21:16"
+  },
+  "intent_0cbdb236": {
+    "text": "Which product categories, regions and stores drive the most revenue, and how are returns affecting net sales?",
+    "metadata": {
+      "run_id": "0cbdb236-9ffd-4660-a49c-27c97b2dc5ea"
+    },
+    "stored": "2026-12-01T00:19:37"
   }
 }

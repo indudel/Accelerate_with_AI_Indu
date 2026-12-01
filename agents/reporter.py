@@ -106,6 +106,19 @@ def fallback_summary(r: dict, quality: dict) -> str:
     return "\n\n".join(lines)
 
 
+def llm_to_markdown(text: str) -> str:
+    """Models sometimes answer with an HTML page or code fences. Reduce to plain markdown; never embed their HTML."""
+    t = re.sub(r"```(?:html|markdown|md)?", "", text)
+    t = re.sub(r"(?is)<(script|style|head)\b.*?</\1>", "", t)
+    t = re.sub(r"(?i)<h[1-6][^>]*>(.*?)</h[1-6]>", r"\n## \1\n", t)
+    t = re.sub(r"(?i)<li[^>]*>", "\n- ", t)
+    t = re.sub(r"(?i)</?(p|br|ul|ol|div|body|html)[^>]*>", "\n", t)
+    t = re.sub(r"(?i)</?(strong|b)>", "**", t)
+    t = re.sub(r"<[^>]+>", "", t)
+    t = html.unescape(t).replace("**HTML Report**", "")
+    return re.sub(r"\n{3,}", "\n\n", t).strip()
+
+
 def md_to_html(md: str) -> str:
     out, in_list = [], False
     for line in md.splitlines():
@@ -167,15 +180,17 @@ def run_reporter_agent(llm, run_id, gold_paths, business_intent, quality, scratc
              "Columns include net_revenue, gross_sales, returns_amount (negative), units_sold, transactions. "
              "Answer the business question with 3-5 execute_query_tool queries, then write the executive summary in markdown: "
              "a '## Headline', '## Key findings' bullets with exact numbers from the query results, and '## Recommendations'. "
-             "Use only numbers returned by your queries.")
+             "Use only numbers returned by your queries. "
+             "Output plain markdown ONLY - no HTML, no code fences, no title line. Net revenue = gross sales + returns (returns are negative).")
     summary = run_agent("reporter", llm, tools, "Reporter Agent (turns Gold data into an executive answer)",
                         f"{task_description}\nBusiness question: {business_intent}", run_id,
                         {"gold": gold_paths, "business_intent": business_intent}, scratchpad, ["loaded"],
                         [(tools[0], args), (tools[1], args)], extra_prompt=extra)
     con = get_con()
     results = {k: con.execute(q).df() for k, q in CANNED_QUERIES.items()}  # deterministic data for charts + KPIs
-    used_llm = bool(scratchpad.get("queries")) and "## " in summary
-    summary_md = summary if used_llm else fallback_summary(results, quality)
+    cleaned = llm_to_markdown(summary)
+    used_llm = bool(scratchpad.get("queries")) and "## " in cleaned and len(cleaned) > 200
+    summary_md = cleaned if used_llm else fallback_summary(results, quality)
     path = DIRS["reports"] / f"report_{run_id[:8]}.html"
     path.write_text(build_report(run_id, business_intent, results, summary_md, quality), encoding="utf-8")
     store_document(f"report_{run_id[:8]}", summary_md, {"run_id": run_id, "business_intent": business_intent})
